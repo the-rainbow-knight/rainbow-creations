@@ -692,6 +692,46 @@ main {
    6. Page Présentation
    ------------------------------------------------------------------- */
 
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  max-width: 920px;
+  margin: 2.5rem auto 0;
+}
+
+.about-intro .page-hero {
+  max-width: none;
+  margin: 0;
+}
+
+.about-photo {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  width: min(100%, 300px);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+  margin: 0;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--muted);
+  text-align: center;
+}
+
+.about-photo .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--accent-strong);
+}
+
+.about-photo figcaption {
+  font-size: 0.85rem;
+}
+
 .split-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
@@ -968,7 +1008,185 @@ main {
   object-fit: contain;
 }
 
-/* Mockup 2 : extrait de code */
+.poster-slot {
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.poster-slot:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.poster-lightbox {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 1rem;
+}
+
+.poster-lightbox:target {
+  display: grid;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(8 12 22 / 88%);
+  cursor: zoom-out;
+}
+
+.lightbox-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 1000px);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(0.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+}
+
+.lightbox-header h2 {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+.lightbox-close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 1.7rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.lightbox-viewport {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: auto;
+  border-radius: var(--radius);
+  background: rgb(0 0 0 / 18%);
+  overscroll-behavior: contain;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.lightbox-viewport img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.zoom-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.zoom-checkbox:checked ~ .lightbox-viewport img {
+  transform: scale(1.75);
+  cursor: zoom-out;
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+.zoom-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.zoom-checkbox:focus-visible ~ .lightbox-controls .zoom-toggle {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.zoom-out,
+.zoom-checkbox:checked ~ .lightbox-controls .zoom-in {
+  display: none;
+}
+
+.zoom-checkbox:checked ~ .lightbox-controls .zoom-out {
+  display: inline;
+}
+
+.zoom-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .poster-lightbox {
+    padding: 0.5rem;
+  }
+
+  .lightbox-panel {
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .lightbox-controls {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .zoom-hint {
+    text-align: left;
+  }
+}
+
 .mockup-code {
   display: grid;
   gap: 0.35rem;
@@ -981,128 +1199,78 @@ main {
 .mockup-code .tok-attr { color: var(--yellow-strong); }
 .mockup-code .tok-el { color: var(--blue); }
 
-/* Mockup 3 : palette de couleurs */
-.mockup-palette {
+.music-gallery,
+.video-gallery {
   display: grid;
-  gap: 0.6rem;
-}
-
-.mockup-palette-head {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 0.62rem;
-}
-
-.mockup-swatches {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.swatch {
-  height: 36px;
-  border-radius: 6px;
-}
-
-.swatch.blue { background: var(--blue); }
-.swatch.green { background: var(--green); }
-.swatch.yellow { background: var(--yellow); }
-.swatch.red { background: var(--red); }
-
-.mockup-swatches span {
-  display: block;
-  margin-top: 0.3rem;
-  text-align: center;
-  font-size: 0.6rem;
-  color: var(--muted);
-}
-
-/* Mockup 4 : mini lecteur audio, avec égaliseur animé */
-.mockup-player {
-  background: #0f172a;
-  color: #f1f5f9;
-  border-color: transparent;
-}
-
-.player-row {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.player-cover {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--yellow), #fcd34d);
-  color: #1c1400;
-}
-
-.player-meta {
-  flex: 1;
+  gap: 0.75rem;
+  margin: 0 clamp(1.3rem, 3vw, 1.8rem) clamp(1.3rem, 3vw, 1.8rem);
   min-width: 0;
 }
 
-.player-meta strong {
-  display: block;
-  font-family: var(--font-display);
+.music-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 220px));
+}
+
+.video-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+
+.music-item {
+  min-width: 0;
+}
+
+.music-cover-placeholder {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.55rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.music-cover-placeholder .icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent-strong);
+}
+
+.music-item h4 {
+  margin: 0.7rem 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.music-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.video-placeholder {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.6rem;
+  min-height: 180px;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--muted);
+  text-align: center;
   font-size: 0.8rem;
 }
 
-.player-meta span {
-  display: block;
-  color: #94a3b8;
-  font-size: 0.65rem;
-}
-
-/* Barres d'égaliseur — micro-animation, désactivée si mouvement réduit */
-.equalizer {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 22px;
-}
-
-.equalizer span {
-  width: 3px;
-  border-radius: 999px;
-  background: var(--yellow);
-  animation: bounce 1.1s ease-in-out infinite alternate;
-}
-
-.equalizer span:nth-child(2) { animation-delay: 0.15s; }
-.equalizer span:nth-child(3) { animation-delay: 0.3s; }
-.equalizer span:nth-child(4) { animation-delay: 0.45s; }
-
-@keyframes bounce {
-  from { height: 4px; }
-  to { height: 20px; }
-}
-
-.player-track {
-  height: 4px;
-  margin-top: 0.7rem;
-  border-radius: 999px;
-  background: #1e293b;
-  overflow: hidden;
-}
-
-.player-track span {
-  display: block;
-  width: 62%;
-  height: 100%;
-  background: var(--yellow);
-}
-
-.player-time {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.3rem;
-  color: #64748b;
-  font-size: 0.6rem;
+.video-placeholder .icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent-strong);
 }
 
 /* -------------------------------------------------------------------
@@ -1306,6 +1474,15 @@ a.contact-item:hover {
 }
 
 @media (max-width: 720px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .about-photo {
+    width: min(100%, 260px);
+  }
+
   .poster-gallery {
     grid-auto-flow: column;
     grid-auto-columns: clamp(150px, 42vw, 230px);
