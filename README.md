@@ -13,7 +13,6 @@ rainbow-creations/
 ├── creations.html      → galerie de projets / créations
 ├── contact.html        → formulaire et moyens de contact
 ├── style.css            → feuille de style unique, partagée par toutes les pages
-└── favicon.svg          → icône du site
 ```
 
 Chaque page HTML est indépendante (pas de framework, pas de bundler) et
