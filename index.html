@@ -7,8 +7,11 @@
   <meta name="description"
     content="Rainbow Creations, l'espace personnel et créatif de Junior : code, design et intelligence artificielle.">
   <title>Rainbow Creations | Accueil</title>
-  <link rel="icon" href="/assets/images/LOGO RC WBG.png">
+  <link rel="icon" href="assets/Icons/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/Icons/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/Icons/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.json">
 </head>
 
 <body class="page-home">
@@ -17,15 +20,17 @@
   <div class="glow-blob top" aria-hidden="true"></div>
   <div class="glow-blob bottom" aria-hidden="true"></div>
 
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html" aria-label="Retour à l'accueil Rainbow Creations">
-        <img class="brand-logo" src="/assets/images/LOGO RC WBG.png" alt="Logo rainbow creations">
+        <img class="brand-logo" src="assets/images/LOGO RC WBG.png" alt="Logo rainbow creations">
         <span class="brand-name">Rainbow Creations</span>
       </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
-        <a class="active" href="index.html">Accueil</a>
+        <a class="active" href="index.html" aria-current="page">Accueil</a>
         <a href="presentation.html">Présentation</a>
         <a href="creations.html">Créations</a>
         <a href="contact.html">Contact</a>
@@ -33,7 +38,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenu" tabindex="-1">
     <div class="section">
 
       <!-- Carte principale de la page d'accueil -->
@@ -176,6 +181,8 @@
       </div>
     </div>
   </footer>
+
+  <script src="site.js" defer></script>
 
 </body>
 

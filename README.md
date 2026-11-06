@@ -1,8 +1,8 @@
 # Rainbow Creations
 
 Site personnel de Junior : un espace pour présenter un parcours, des créations
-et un moyen de contact. Construit en **HTML et CSS purs**, sans framework,
-pour rester simple, lisible et facile à faire évoluer.
+et un moyen de contact. Construit en **HTML, CSS et JavaScript natifs**, sans
+framework ni étape de compilation, pour rester simple et facile à faire évoluer.
 
 ## Structure du projet
 
@@ -13,12 +13,19 @@ rainbow-creations/
 ├── creations.html      → galerie de projets / créations
 ├── contact.html        → formulaire et moyens de contact
 ├── style.css            → feuille de style unique, partagée par toutes les pages
+├── site.js              → navigation auto-masquée et enregistrement hors ligne
+├── service_worker.js    → mise en cache des pages et ressources
 ```
 
 Chaque page HTML est indépendante (pas de framework, pas de bundler) et
 partage la même feuille de style `style.css`. Le fichier CSS est organisé en
 grandes sections numérotées (variables, header/nav, composants, une section
 par page, responsive, accessibilité) pour être facile à parcourir.
+
+La barre de navigation se masque en faisant défiler la page vers le bas. Elle
+réapparaît en remontant, en plaçant le pointeur près du haut de l'écran ou en
+lui donnant le focus au clavier. Le lien « Aller au contenu » permet de passer
+directement à la page avec le clavier.
 
 ## Lancer le projet en local
 

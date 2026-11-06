@@ -4,32 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Présentation personnelle de Junior sur Rainbow Creations: parcours, apprentissages, projets et ambitions.">
-  <title>Rainbow Creations| Présentation</title>
-  <link rel="icon" href="/assets/images/LOGO RC WBG.png">
+  <title>Rainbow Creations | Présentation</title>
+  <link rel="icon" href="assets/Icons/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/Icons/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/Icons/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.json">
 </head>
 <body class="page-about">
 
   <div class="glow-blob top" aria-hidden="true"></div>
   <div class="glow-blob bottom" aria-hidden="true"></div>
 
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html" aria-label="Retour à l'accueil Rainbow Creations">
-        <img class="brand-logo" src="/assets/images/LOGO RC WBG.png" alt="Logo rainbow creations">
+        <img class="brand-logo" src="assets/images/LOGO RC WBG.png" alt="Logo rainbow creations">
         <span class="brand-name">Rainbow Creations</span>
       </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
-        <a class="active" href="presentation.html">Présentation</a>
+        <a class="active" href="presentation.html" aria-current="page">Présentation</a>
         <a href="creations.html">Créations</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="contenu" tabindex="-1">
     <div class="section">
 
       <div class="about-intro">
@@ -39,12 +44,12 @@
             Présentation
           </span>
           <h1>L'humain derrière l'écran</h1>
-          <p class="lead">Pas de jargon froid ni de CV rigide. Juste une présentation sincère et vivante de qui je suis et de ce qui m'anime.</p>
+          <p class="lead">Rassurez-vous : il y a de jargon froid ni de phrases toutes faites ni de CV rigide. Juste une présentation sincère et vivante de qui je suis et de ce qui m'anime.</p>
+          <p class="lead">Je me presente sous le nom de Junior KONGOLO KONI, j'ai <span id="age"></span> ans et voici qui je suis en dessous de ces lignes</p>
         </div>
 
-        <figure class="about-photo" aria-label="Emplacement réservé à ma photo">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <figcaption>Ma photo bientôt</figcaption>
+        <figure class="about-photo">
+          <img src="assets/images/The rainbow knight.png" alt="Photo de présentation">
         </figure>
       </div>
 
@@ -57,15 +62,16 @@
             Mon univers &amp; mes passions
           </h2>
 
-          <p>Depuis toujours, je suis fasciné par le pouvoir de la création visuelle. Ce qui a commencé par une curiosité simple face aux interfaces web s'est transformé en une véritable passion pour le développement d'expériences numériques élégantes et fluides.</p>
+          <p>Depuis toujours, je suis fasciné par le pouvoir de la création visuelle. J'ai tout d'abord commencé par l'utilisation de l'ordianteur depuis l'enfance et c'est ainsi que grandit mon amour à peine naissant pour l'informatique. Vers l'adolescence j'ai touché un peu à tout ce qui était design avec <a href="https://www.canva.com/fr_fr/creer/" target="_blank" rel="noopener noreferrer">Canva</a> et <a href="https://play.google.com/store/apps/details?id=com.camerasideas.trimmer&hl=fr" target="_blank" rel="noopener noreferrer">Youcut</a> et par la suite j'ai été attiré par l'aspect artistique du développement web au début de mon entrée à l'université de Kinshasa, plus précisement dans la faculté de Sciences et technologies. Ce qui a commencé par une curiosité simple face aux interfaces web(l'effet de voir du code sur des machines et plus tard d'apprendre que c'était des langages pour faire des sites web) s'est transformé en une véritable passion pour le développement d'expériences numériques élégantes et fluides. Et c'est ainsi que je me suis en quelque sorte épris du code et cela a encore augmenté à l'arrivée de l'IA. C'est ainsi que j'ai décidé de faire le full stack et l'intelligence artificielle comme domaines d'expertise</p>
 
-          <p>Je n'envisage pas le code comme une suite d'instructions froides, mais comme un <strong>art numérique</strong>. Chaque espace, chaque hauteur de ligne et chaque transition de couleur contribuent à l'émotion que ressent la personne qui visite le site. C'est pour cela que j'apprends constamment de nouvelles approches, de la structure sémantique jusqu'aux petits raffinements visuels.</p>
+          <p>C'est vrai que ça peut paraitre complexe et vous vous dites surement que c'est une sorte d'entreprise gigantesque, mais je n'abandonnerais pas, par seuelement par amour pour le code ei l'IA mais parce qu'aussi je n'envisage pas le code comme une suite d'instructions froides, mais comme un <strong>art numérique</strong>. Chaque espace, chaque hauteur de ligne et chaque transition de couleur contribuent à l'émotion que ressent la personne qui visite le site. C'est pour cela que j'apprends constamment de nouvelles approches, de la structure sémantique jusqu'aux petits raffinements visuels. C'est pas facile car avec l'IA qui peut faire tout, tout dépend désormais de la façon dont celui qui l'utilise càd <strong>l'utilisateur va-t-il dépendre de l'IA entièrement et lui laisser tout le travail ? ou bien il reste le maitre du jeu en utilisant cet outil ?</strong></p>
+          <p>Moi, je priorise la seconde approche, mais avec une approche <strong>collaborative</strong>, ainsi, je peux aussi mettre à la pate dans le travail de l'IA, ce site en est un bel exemple</p>
 
           <div class="callout">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-2.5 5 2.5-1.5-8.5"/></svg>
             <div>
               <h4>Objectif Rainbow Creations</h4>
-              <p>Créer des sites web vivants, accueillants et d'une clarté absolue, en combinant les outils d'IA et un travail soigné à la main.</p>
+              <p>Créer des sites web vivants, accueillants et d'une clarté absolue, en combinant les outils d'IA et un travail soigné à la main. Et bien plus, avec les nouvelles technologies.</p>
             </div>
           </div>
         </article>
@@ -91,7 +97,7 @@
               <div class="timeline-step">
                 <span class="step-label">L'apprentissage (aujourd'hui)</span>
                 <h4>Structure et sensibilité visuelle</h4>
-                <p>Approfondissement du HTML, du CSS moderne et de la conception assistée par IA, avec une attention particulière portée à la clarté du code.</p>
+                <p>Approfondissement du HTML, du CSS et JavaScript moderne et de la conception assistée par IA, avec une attention particulière portée à la clarté du code. Puis, s'enchainera Python et d'autres outils qui me permettront de suivre le chemin que j'ai suivi</p>
               </div>
 
               <div class="timeline-step">
@@ -138,6 +144,8 @@
       </div>
     </div>
   </footer>
+
+  <script src="site.js" defer></script>
 
 </body>
 </html>
