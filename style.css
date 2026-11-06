@@ -989,7 +989,6 @@ main {
   color: var(--yellow-strong);
 }
 
-.tag.red,
 .tag.writing-tag {
   background: var(--red-soft);
   color: var(--red-strong);
