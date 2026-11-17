@@ -71,6 +71,39 @@ if ("serviceWorker" in navigator) {
   }, { once: true });
 }
 
+const yearElements = document.querySelectorAll(".current-year");
+
+if (yearElements.length > 0) {
+  let yearUpdateTimeout;
+
+  const updateYear = () => {
+    const currentYear = new Date().getFullYear();
+    yearElements.forEach((element) => {
+      element.textContent = currentYear;
+    });
+  };
+
+  const scheduleYearUpdate = () => {
+    window.clearTimeout(yearUpdateTimeout);
+    const now = new Date();
+    const nextYear = new Date(now.getFullYear() + 1, 0, 1);
+
+    yearUpdateTimeout = window.setTimeout(() => {
+      updateYear();
+      scheduleYearUpdate();
+    }, nextYear.getTime() - now.getTime());
+  };
+
+  updateYear();
+  scheduleYearUpdate();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      updateYear();
+      scheduleYearUpdate();
+    }
+  });
+}
+
 const ageElement = document.getElementById("age");
 
 if (ageElement) {
