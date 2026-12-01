@@ -1060,7 +1060,25 @@ main {
 }
 
 .writing-gallery .poster-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  aspect-ratio: auto;
   cursor: pointer;
+}
+
+.writing-gallery .poster-slot img {
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.writing-gallery .poster-slot p {
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: left;
 }
 
 .poster-slot:focus-visible {
@@ -1266,6 +1284,9 @@ main {
 
 .music-item {
   min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
 }
 
 .music-listen-link {
@@ -1297,11 +1318,13 @@ main {
 
 .music-item h4 {
   margin: 0.7rem 0 0.25rem;
+  padding: 0 0.8rem;
   font-size: 0.9rem;
 }
 
 .music-item p {
   margin: 0;
+  padding: 0 0.8rem 0.85rem;
   color: var(--muted);
   font-size: 0.75rem;
 }
