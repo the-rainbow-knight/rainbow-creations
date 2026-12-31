@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-creations-v3";
+const CACHE_NAME = "rainbow-creations-v4";
 const CACHE_PREFIX = "rainbow-creations-";
 const PRECACHE_URLS = [
   "./index.html",
@@ -12,8 +12,8 @@ const PRECACHE_URLS = [
   "./assets/Icons/favicon-16x16.png",
   "./assets/Icons/favicon-32x32.png",
   "./assets/Icons/apple-touch-icon.png",
-  "./assets/images/LOGO RC WBG.png",
-  "./assets/images/The rainbow knight.png"
+  "./assets/images/LOGO RC WBG.webp",
+  "./assets/images/The rainbow knight.webp"
 ];
 
 self.addEventListener("install", (event) => {
