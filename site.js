@@ -74,6 +74,7 @@ if ("serviceWorker" in navigator) {
 const yearElements = document.querySelectorAll(".current-year");
 
 if (yearElements.length > 0) {
+  const maxTimeoutDelay = 2_147_483_647;
   let yearUpdateTimeout;
 
   const updateYear = () => {
@@ -91,7 +92,7 @@ if (yearElements.length > 0) {
     yearUpdateTimeout = window.setTimeout(() => {
       updateYear();
       scheduleYearUpdate();
-    }, nextYear.getTime() - now.getTime());
+    }, Math.min(nextYear.getTime() - now.getTime(), maxTimeoutDelay));
   };
 
   updateYear();

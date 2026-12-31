@@ -60,6 +60,9 @@
   --yellow-strong: #a16207;
   --yellow-soft: rgba(202, 138, 4, 0.14);
 
+  --pink-strong: #be185d;
+  --pink-soft: rgba(219, 39, 119, 0.12);
+
   --red: #dc2626;
   --red-strong: #b91c1c;
   --red-soft: rgba(220, 38, 38, 0.12);
@@ -89,6 +92,9 @@
     --yellow: #eab308;
     --yellow-strong: #facc15;
     --yellow-soft: rgba(234, 179, 8, 0.16);
+
+    --pink-strong: #f9a8d4;
+    --pink-soft: rgba(236, 72, 153, 0.18);
 
     --red: #ef4444;
     --red-strong: #f87171;
@@ -1004,6 +1010,11 @@ main {
   color: var(--green-strong);
 }
 
+.tag.pink {
+  background: var(--pink-soft);
+  color: var(--pink-strong);
+}
+
 .tag.purple {
   background: rgba(168, 85, 247, 0.14);
   color: #9333ea;
@@ -1029,26 +1040,24 @@ main {
   font-family: var(--font-mono);
 }
 
-.coming-soon-placeholder {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.65rem;
-  min-height: 160px;
+.mydiary-roadmap {
   margin: 0 clamp(1.3rem, 3vw, 1.8rem) clamp(1.3rem, 3vw, 1.8rem);
-  padding: 1.5rem;
-  border: 1px dashed var(--line);
+  padding: 1.25rem;
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-soft);
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-align: center;
 }
 
-.coming-soon-placeholder .icon {
-  width: 2rem;
-  height: 2rem;
+.roadmap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roadmap-list a {
   color: var(--accent-strong);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
 }
 
 .poster-gallery {
@@ -1354,26 +1363,36 @@ main {
   font-size: 0.75rem;
 }
 
-.video-placeholder {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.6rem;
-  min-height: 180px;
-  aspect-ratio: 16 / 9;
-  padding: 1rem;
-  border: 1px dashed var(--line);
+.video-item {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-soft);
-  color: var(--muted);
-  text-align: center;
-  font-size: 0.8rem;
 }
 
-.video-placeholder .icon {
-  width: 2rem;
-  height: 2rem;
-  color: var(--accent-strong);
+.video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+}
+
+.video-caption {
+  padding: 0.8rem;
+}
+
+.video-caption h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.video-caption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 /* -------------------------------------------------------------------
